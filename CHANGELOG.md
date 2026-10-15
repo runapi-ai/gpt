@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.2.18](https://github.com/runapi-ai/gpt/releases/tag/v0.2.18) - 2026-10-15
+
+### Added
+- The supported model table now lists gpt-4.1 and gpt-4.1-mini, served through Chat Completions, Responses, Anthropic Messages and Gemini contents, with image input on Chat Completions only.
+
+
 ## [v0.2.17](https://github.com/runapi-ai/gpt/releases/tag/v0.2.17) - 2026-09-30
 
 ### Added

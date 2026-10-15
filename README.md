@@ -192,6 +192,8 @@ Responses calls do not accept this model.
 | `gpt-5.4-mini` | Cost-optimized |
 | `gpt-5.4-nano` | Smallest, fastest |
 | `gpt-5.2` | Cost-effective |
+| `gpt-4.1` | Non-reasoning chat; image input on Chat Completions only; hosted tools are rejected |
+| `gpt-4.1-mini` | Lower-cost GPT-4.1; image input on Chat Completions only; hosted tools are rejected |
 | `gpt-4o-mini` | — |
 | `gpt-5.6-luna` | Text and parameterized functions in the consistently available Responses subset |
 | `gpt-5.6-sol` | Text and parameterized functions in the consistently available Responses subset |
