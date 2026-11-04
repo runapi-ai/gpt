@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.2.19](https://github.com/runapi-ai/gpt/releases/tag/v0.2.19) - 2026-11-04
+
+### Added
+- Add GPT-6.1 Terra to the Chat Completions, Responses, Anthropic Messages and Gemini model lists.
+
+
 ## [v0.2.18](https://github.com/runapi-ai/gpt/releases/tag/v0.2.18) - 2026-10-15
 
 ### Added
