@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.2.20](https://github.com/runapi-ai/gpt/releases/tag/v0.2.20) - 2026-11-30
+
+### Added
+- Add GPT-6.1 Terra to the Chat Completions, Responses, Anthropic Messages and Gemini model lists.
+- Add GPT-6.2 Astra and Sol model discovery with Chat Completions and Responses support.
+
+
 ## [v0.2.19](https://github.com/runapi-ai/gpt/releases/tag/v0.2.19) - 2026-11-04
 
 ### Added
