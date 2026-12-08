@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.2.21](https://github.com/runapi-ai/gpt/releases/tag/v0.2.21) - 2026-12-08
+
+### Changed
+- Document POST /v1/moderations with omni-moderation-latest, clarify gpt-5.2 and gpt-5-pro protocol support, note text-embedding-ada-002 maintenance status, and fill in GPT model descriptions.
+- Clarify that gpt-6.2-astra and gpt-6.2-sol support function tools across conversational protocols while hosted tools require Responses and temperature/top_p are omitted.
+
+
 ## [v0.2.20](https://github.com/runapi-ai/gpt/releases/tag/v0.2.20) - 2026-11-30
 
 ### Added

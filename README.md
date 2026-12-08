@@ -21,12 +21,13 @@
 </div>
 <br/>
 
-Call the GPT API and OpenAI text embeddings through RunAPI with the official
-OpenAI SDK -- point any OpenAI-compatible client at `https://runapi.ai/v1`,
-send any GPT-5 model (see Supported models below) or
-`text-embedding-3-small`, and pay through one RunAPI balance. This skill
-teaches Claude Code, Codex, Gemini CLI, Cursor, and 50+ agents how to wire the
-OpenAI SDK up to the GPT API on RunAPI.
+Call the GPT API, OpenAI text embeddings, and OpenAI content moderation through
+RunAPI with the official OpenAI SDK -- point any OpenAI-compatible client at
+`https://runapi.ai/v1`, send any GPT-6, GPT-5, GPT-4.1, or GPT-4o model (see
+Supported models below), `text-embedding-3-small`, or `omni-moderation-latest`,
+and pay through one RunAPI balance. This skill teaches Claude Code, Codex,
+Gemini CLI, Cursor, and 50+ agents how to wire the OpenAI SDK up to the GPT API
+on RunAPI.
 
 The canonical agent file is `skills/gpt/SKILL.md`.
 
@@ -52,10 +53,10 @@ Install the gpt skill for me:
 ## Use the GPT API on RunAPI
 
 The GPT API on RunAPI speaks the standard OpenAI protocol: Chat Completions
-(`POST /v1/chat/completions`), the Responses API (`POST /v1/responses`), and
-Embeddings (`POST /v1/embeddings`). The official OpenAI SDK works unchanged
-once `base_url` points at `https://runapi.ai/v1` and `api_key` is set to a
-RunAPI API Key.
+(`POST /v1/chat/completions`), the Responses API (`POST /v1/responses`),
+Embeddings (`POST /v1/embeddings`), and Moderations (`POST /v1/moderations`).
+The official OpenAI SDK works unchanged once `base_url` points at
+`https://runapi.ai/v1` and `api_key` is set to a RunAPI API Key.
 
 ```python
 from openai import OpenAI
@@ -89,7 +90,7 @@ console.log(response.choices[0].message.content);
 
 ```bash
 curl -X POST "https://runapi.ai/v1/chat/completions" \
-  -H "x-api-key: YOUR_RUNAPI_TOKEN" \
+  -H "Authorization: Bearer YOUR_RUNAPI_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-5.4",
@@ -133,6 +134,29 @@ const response = await client.embeddings.create({
 console.log(response.data[0].embedding);
 ```
 
+## Use content moderation
+
+Classify text or mixed text and image input with `POST /v1/moderations` using
+`omni-moderation-latest` (default if `model` is omitted):
+
+```python
+moderation = client.moderations.create(
+    model="omni-moderation-latest",
+    input="Text to check for policy compliance.",
+)
+print(moderation.results[0].flagged)
+```
+
+```bash
+curl -X POST "https://runapi.ai/v1/moderations" \
+  -H "Authorization: Bearer YOUR_RUNAPI_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "omni-moderation-latest",
+    "input": "Text to check for policy compliance."
+  }'
+```
+
 ## Protocol compatibility
 
 GPT generation models can also be called from Anthropic-compatible
@@ -154,13 +178,14 @@ curl -X POST "https://runapi.ai/v1/messages" \
 
 ```bash
 curl -X POST \
-  "https://runapi.ai/v1beta/models/gpt-5.4:streamGenerateContent" \
+  "https://runapi.ai/v1beta/models/gpt-5.4:streamGenerateContent?alt=sse" \
   -H "x-goog-api-key: YOUR_RUNAPI_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"contents":[{"role":"user","parts":[{"text":"Hello!"}]}]}'
 ```
 
-Embeddings remain available only on `/v1/embeddings`.
+Embeddings remain available only on `/v1/embeddings`, moderation only on
+`/v1/moderations`, and `gpt-5-pro` only on `/v1/responses`.
 
 ## Connect Codex CLI itself
 
@@ -194,27 +219,28 @@ Responses calls do not accept this model.
 | `gpt-5.2` | Cost-effective |
 | `gpt-4.1` | Non-reasoning chat; image input on Chat Completions only; hosted tools are rejected |
 | `gpt-4.1-mini` | Lower-cost GPT-4.1; image input on Chat Completions only; hosted tools are rejected |
-| `gpt-4o-mini` | — |
+| `gpt-4o-mini` | Fast, affordable everyday text model |
 | `gpt-5.6-luna` | Text and parameterized functions in the consistently available Responses subset |
 | `gpt-5.6-sol` | Text and parameterized functions in the consistently available Responses subset |
 | `gpt-5.6-terra` | Text and parameterized functions in the consistently available Responses subset |
-| `gpt-6-astra` | — |
-| `codex-auto-review` | — |
-| `gpt-5-pro` | Text-only analysis and coding with the Responses API; other input modalities await billing review |
-| `gpt-6-sol` | — |
-| `gpt-6.1-sol` | — |
-| `gpt-6.1-terra` | — |
-| `gpt-6.2-astra` | Tools require Responses; reasoning low–max; sampling parameters unsupported |
-| `gpt-6.2-sol` | Tools require Responses; reasoning low–max; sampling parameters unsupported |
-| `gpt-6-luna` | — |
+| `gpt-6-astra` | Most capable flagship tier for frontier reasoning, 1M context, coding, and agents |
+| `gpt-5-pro` | Responses API only (`POST /v1/responses`); text-only analysis and coding; other input modalities await billing review |
+| `gpt-6-sol` | Cost-efficient flagship tier for reasoning, 1M context, coding, and agents |
+| `gpt-6.1-sol` | 6.1-series tier for reasoning, 1M context, coding, and agents |
+| `gpt-6.1-terra` | Balanced 6.1-series workhorse for high-volume tasks with 1M context |
+| `gpt-6.2-astra` | Reasoning low–max; hosted tools require Responses; `temperature`/`top_p` omitted |
+| `gpt-6.2-sol` | Reasoning low–max; hosted tools require Responses; `temperature`/`top_p` omitted |
+| `gpt-6-luna` | Fastest, lightest 6-series tier for summaries, drafts, and everyday automation |
 | `text-embedding-3-large` | High-capacity vectors |
 | `text-embedding-3-small` | Efficient vectors |
-| `text-embedding-ada-002` | Legacy-compatible vectors |
+| `text-embedding-ada-002` | Under maintenance (returns HTTP 503 `model_under_maintenance`); use `text-embedding-3-small` or `text-embedding-3-large` |
 
-Chat, reasoning, and Codex models accept the conversational protocols listed in
-the generated contract. Most accept Chat Completions, Responses, Anthropic
-`/v1/messages`, and Gemini `contents`; `gpt-5.2` does not accept Responses.
-Embedding models are available only on the Embeddings API.
+GPT generation models accept the conversational protocols listed in the
+generated contract: Chat Completions, Responses, Anthropic `/v1/messages`, and
+Gemini `contents`, except `gpt-5-pro`, which supports OpenAI Responses
+(`POST /v1/responses`) only. Embedding models are available only on
+`/v1/embeddings`, content moderation (`omni-moderation-latest`) only on
+`/v1/moderations`, and `gpt-live-1` only on the Live transport.
 
 ## Routing
 
