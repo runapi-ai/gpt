@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.2.22](https://github.com/runapi-ai/gpt/releases/tag/v0.2.22) - 2026-12-17
+
+### Added
+- Add GPT-6.3 Astra model discovery with Chat Completions and Responses support.
+
+
 ## [v0.2.21](https://github.com/runapi-ai/gpt/releases/tag/v0.2.21) - 2026-12-08
 
 ### Changed
